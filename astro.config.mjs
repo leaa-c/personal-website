@@ -6,10 +6,9 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://leaa-c.github.io',
-	// Served from a sub-path on GitHub Pages. When you add a custom domain,
-	// change site to that domain and set base to '/'.
-	base: '/personal-website',
+	// Hosted on Vercel. When you add a custom domain, change site to it.
+	site: 'https://personal-website-plum-eta-82.vercel.app',
+	base: '/',
 	integrations: [mdx(), sitemap()],
 	fonts: [
 		{

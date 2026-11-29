@@ -2,7 +2,7 @@
 
 My personal website and blog, built with [Astro](https://astro.build).
 
-Live at: https://leaa-c.github.io/personal-website/
+Live at: https://personal-website-plum-eta-82.vercel.app/
 
 ## Writing a blog post
 
@@ -18,7 +18,7 @@ pubDate: 'Nov 27 2026'
 Write the post here using **Markdown**.
 ```
 
-Commit and push to `main`, and GitHub Actions rebuilds and publishes the site in a minute or two.
+Commit and push to `main`, and Vercel rebuilds and publishes the site in about a minute.
 
 ## Running it locally
 
@@ -27,7 +27,7 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:4321/personal-website/
+Then open http://localhost:4321/
 
 ## Project layout
 
@@ -35,11 +35,12 @@ Then open http://localhost:4321/personal-website/
 - `src/pages/` – pages such as Home (`index.astro`) and About (`about.astro`)
 - `src/consts.ts` – site title and description
 - `public/` – static files (favicon, images) served as-is
-- `.github/workflows/deploy.yml` – publishes to GitHub Pages on every push to `main`
+
+## Hosting
+
+The site is hosted on [Vercel](https://vercel.com), which builds and publishes every push to `main`.
 
 ## Using a custom domain later
 
-1. Buy the domain and add GitHub Pages DNS records at your registrar.
-2. In `astro.config.mjs`, set `site` to `https://yourdomain.com` and `base` to `'/'`.
-3. Add `public/CNAME` containing just `yourdomain.com`.
-4. In the repo's Settings → Pages, enter the custom domain and enable HTTPS.
+1. Add the domain to the project in the Vercel dashboard (Settings → Domains) and follow its DNS instructions.
+2. In `astro.config.mjs`, set `site` to `https://yourdomain.com`.
