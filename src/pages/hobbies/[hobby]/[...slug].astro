@@ -1,0 +1,33 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import { HOBBIES } from '../../../hobbies';
+import BlogPost from '../../../layouts/BlogPost.astro';
+import { isVisible } from '../../../utils/content';
+import { withBase } from '../../../utils/url';
+
+export async function getStaticPaths() {
+	const slugs = new Set<string>(HOBBIES.map((h) => h.slug));
+	const entries = await getCollection('hobbies', isVisible);
+	return entries
+		.map((entry) => {
+			const [hobby, ...rest] = entry.id.split('/');
+			return { params: { hobby, slug: rest.join('/') }, props: entry };
+		})
+		.filter(({ params }) => slugs.has(params.hobby) && params.slug);
+}
+
+const entry = Astro.props as CollectionEntry<'hobbies'>;
+const hobby = HOBBIES.find((h) => h.slug === Astro.params.hobby)!;
+const { Content } = await render(entry);
+---
+
+<BlogPost {...entry.data}>
+	<p class="crumb"><a href={withBase(`/hobbies/${hobby.slug}/`)}>← {hobby.name}</a></p>
+	{entry.data.link && <p><a href={entry.data.link}>Listen / view ↗</a></p>}
+	<Content />
+</BlogPost>
+<style>
+	.crumb {
+		font-size: 0.85em;
+	}
+</style>

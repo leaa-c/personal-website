@@ -1,0 +1,75 @@
+---
+import { getCollection } from 'astro:content';
+import { HOBBIES } from '../../hobbies';
+import Page from '../../layouts/Page.astro';
+import { isVisible } from '../../utils/content';
+import { withBase } from '../../utils/url';
+
+const entries = await getCollection('hobbies', isVisible);
+const countFor = (slug: string) => entries.filter((e) => e.id.startsWith(`${slug}/`)).length;
+---
+
+<Page title="Hobbies" description="What Lea Christensen does for fun." wide>
+	<h1>Hobbies</h1>
+	<p>What I get up to outside of work and school.</p>
+	<ul class="hobbies">
+		{
+			HOBBIES.map((h) => {
+				const n = countFor(h.slug);
+				return (
+					<li>
+						<a href={withBase(`/hobbies/${h.slug}/`)}>
+							<span class="emoji" aria-hidden="true">{h.emoji}</span>
+							<h2>{h.name}</h2>
+							<p>{h.description}</p>
+							<p class="count">{n === 0 ? 'Coming soon' : `${n} ${n === 1 ? 'entry' : 'entries'}`}</p>
+						</a>
+					</li>
+				);
+			})
+		}
+	</ul>
+</Page>
+<style>
+	.hobbies {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+		gap: 1.5rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.hobbies a {
+		display: block;
+		height: 100%;
+		padding: 1.25rem;
+		border-radius: 12px;
+		background: white;
+		box-shadow: 0 2px 8px rgba(var(--black), 6%);
+		text-decoration: none;
+		color: inherit;
+		transition: box-shadow 0.2s ease;
+	}
+	.hobbies a:hover {
+		box-shadow: var(--box-shadow);
+	}
+	.hobbies a:hover h2 {
+		color: var(--accent);
+	}
+	.emoji {
+		font-size: 2em;
+	}
+	h2 {
+		font-size: 1.5em;
+		margin: 0.25rem 0;
+	}
+	p {
+		margin: 0;
+		font-size: 0.9em;
+	}
+	.count {
+		margin-top: 0.75rem;
+		font-size: 0.75em;
+		color: rgb(var(--gray));
+	}
+</style>

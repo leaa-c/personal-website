@@ -20,12 +20,48 @@ import { withBase } from '../utils/url';
 				Welcome to my corner of the internet. This is where I share what I'm learning, working
 				on, and thinking about.
 			</p>
-			<p>
-				Read my latest posts on the <a href={withBase('/blog/')}>blog</a>, learn a bit more{' '}
-				<a href={withBase('/about/')}>about me</a>, or see what I'm building on{' '}
-				<a href="https://github.com/leaa-c">GitHub</a>.
-			</p>
+			<ul class="sections">
+				<li><a href={withBase('/projects/')}><strong>Projects</strong><span>Things I've built</span></a></li>
+				<li><a href={withBase('/experience/')}><strong>Experience</strong><span>Where I've worked</span></a></li>
+				<li><a href={withBase('/about/')}><strong>About me</strong><span>Who I am</span></a></li>
+				<li><a href={withBase('/hobbies/')}><strong>Hobbies</strong><span>Blog, cooking, songs &amp; more</span></a></li>
+			</ul>
 		</main>
 		<Footer />
 	</body>
 </html>
+<style>
+	.sections {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+		gap: 1rem;
+		list-style: none;
+		margin: 2rem 0 0;
+		padding: 0;
+	}
+	.sections a {
+		display: flex;
+		flex-direction: column;
+		padding: 1rem 1.25rem;
+		border-radius: 12px;
+		background: white;
+		box-shadow: 0 2px 8px rgba(var(--black), 6%);
+		text-decoration: none;
+		color: rgb(var(--gray-dark));
+		transition: box-shadow 0.2s ease;
+	}
+	.sections a:hover {
+		box-shadow: var(--box-shadow);
+	}
+	.sections a:hover strong {
+		color: var(--accent);
+	}
+	.sections strong {
+		color: rgb(var(--black));
+		font-size: 1.1em;
+	}
+	.sections span {
+		font-size: 0.85em;
+		color: rgb(var(--gray));
+	}
+</style>

@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import EmptyState from '../../../components/EmptyState.astro';
+import EntryList from '../../../components/EntryList.astro';
+import { HOBBIES, type Hobby } from '../../../hobbies';
+import Page from '../../../layouts/Page.astro';
+import { isVisible } from '../../../utils/content';
+import { withBase } from '../../../utils/url';
+
+export function getStaticPaths() {
+	return HOBBIES.map((hobby) => ({ params: { hobby: hobby.slug }, props: { hobby } }));
+}
+
+const { hobby } = Astro.props as { hobby: Hobby };
+const entries = (await getCollection('hobbies', isVisible))
+	.filter((e) => e.id.startsWith(`${hobby.slug}/`))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<Page title={hobby.name} description={hobby.description} wide>
+	<p class="crumb"><a href={withBase('/hobbies/')}>← Hobbies</a></p>
+	<h1>{hobby.emoji} {hobby.name}</h1>
+	<p>{hobby.description}</p>
+	{
+		entries.length ? (
+			<EntryList
+				items={entries.map((e) => ({
+					href: withBase(`/hobbies/${e.id}/`),
+					title: e.data.title,
+					description: e.data.description,
+					date: e.data.pubDate,
+					image: e.data.heroImage,
+					draft: e.data.draft,
+				}))}
+			/>
+		) : (
+			<EmptyState />
+		)
+	}
+</Page>
+<style>
+	.crumb {
+		margin: 0 0 1rem;
+		font-size: 0.85em;
+	}
+</style>

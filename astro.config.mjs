@@ -9,6 +9,8 @@ export default defineConfig({
 	// Hosted on Vercel. When you add a custom domain, change site to it.
 	site: 'https://personal-website-plum-eta-82.vercel.app',
 	base: '/',
+	// The blog moved under Hobbies; keep the old address working.
+	redirects: { '/blog': '/hobbies/blog/', '/blog/hello-world': '/hobbies/blog/hello-world/' },
 	integrations: [mdx(), sitemap()],
 	fonts: [
 		{

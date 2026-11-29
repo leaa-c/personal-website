@@ -4,14 +4,14 @@ import { withBase } from '../utils/url';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 export async function GET(context) {
-	const posts = await getCollection('blog');
+	const posts = (await getCollection('hobbies', (e) => e.id.startsWith('blog/') && !e.data.draft));
 	return rss({
 		title: SITE_TITLE,
 		description: SITE_DESCRIPTION,
 		site: context.site,
 		items: posts.map((post) => ({
 			...post.data,
-			link: withBase(`/blog/${post.id}/`),
+			link: withBase(`/hobbies/${post.id}/`),
 		})),
 	});
 }

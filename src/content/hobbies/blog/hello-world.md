@@ -1,7 +1,7 @@
 ---
 title: 'Hello, world'
 description: 'The first post on my new website.'
-pubDate: 'Nov 27 2026'
+pubDate: '2026-11-27'
 ---
 
 Welcome to my new website! I built it with [Astro](https://astro.build), and it's hosted for free on GitHub Pages.
