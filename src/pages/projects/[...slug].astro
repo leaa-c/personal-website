@@ -13,7 +13,7 @@ const { title, description, date, heroImage, tags, link, repo } = project.data;
 const { Content } = await render(project);
 ---
 
-<BlogPost title={title} description={description} pubDate={date} heroImage={heroImage}>
+<BlogPost title={title} description={description} pubDate={date} heroImage={heroImage} monthOnly>
 	{
 		(link || repo || tags.length > 0) && (
 			<p class="meta">

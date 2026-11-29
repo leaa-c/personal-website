@@ -23,11 +23,14 @@ const projects = defineCollection({
 const experience = defineCollection({
 	loader: glob({ base: './src/content/experience', pattern: '**/*.{md,mdx}' }),
 	schema: z.object({
+		// Which section of the Experience page this goes in (see src/pages/experience/index.astro).
+		category: z.enum(['education', 'experience', 'work', 'volunteer']).default('experience'),
 		role: z.string(),
 		organization: z.string(),
 		location: z.string().optional(),
-		start: z.coerce.date(),
+		start: z.coerce.date().optional(), // used for ordering and the date shown
 		end: z.coerce.date().optional(), // leave out for "Present"
+		dateLabel: z.string().optional(), // overrides the shown dates, e.g. 'Summer 2024'
 		link: z.string().url().optional(),
 		draft: z.boolean().default(false),
 	}),

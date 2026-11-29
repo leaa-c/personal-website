@@ -12,6 +12,7 @@ interface Item {
 	image?: ImageMetadata;
 	tags?: readonly string[];
 	draft?: boolean;
+	monthOnly?: boolean;
 }
 
 const { items } = Astro.props as { items: Item[] };
@@ -29,7 +30,7 @@ const { items } = Astro.props as { items: Item[] };
 					</h3>
 					{item.date && (
 						<p class="date">
-							<FormattedDate date={item.date} />
+							<FormattedDate date={item.date} monthOnly={item.monthOnly} />
 						</p>
 					)}
 					{item.description && <p class="description">{item.description}</p>}

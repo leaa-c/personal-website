@@ -1,45 +1,99 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { type CollectionEntry, getCollection, render } from 'astro:content';
 import EmptyState from '../../components/EmptyState.astro';
 import Page from '../../layouts/Page.astro';
 import { formatMonth, isVisible } from '../../utils/content';
 
+// Sections of the page, in order. An entry's `category` decides where it goes.
+const SECTIONS = [
+	{ category: 'education', heading: 'Education' },
+	{ category: 'experience', heading: 'Experience' },
+	{ category: 'work', heading: 'Work' },
+	{ category: 'volunteer', heading: 'Volunteer & Outreach' },
+] as const;
+
+type Job = CollectionEntry<'experience'>;
+
+function dates(job: Job): string | undefined {
+	const { dateLabel, start, end } = job.data;
+	if (dateLabel) return dateLabel;
+	if (!start) return undefined;
+	return `${formatMonth(start)} – ${end ? formatMonth(end) : 'Present'}`;
+}
+
+// Newest first; ties go to whichever ended later (ongoing counts as latest).
+// Entries without a start date go last.
+const endValue = (job: Job) => job.data.end?.valueOf() ?? Infinity;
 const jobs = (await getCollection('experience', isVisible)).sort(
-	(a, b) => b.data.start.valueOf() - a.data.start.valueOf(),
+	(a, b) =>
+		(b.data.start?.valueOf() ?? 0) - (a.data.start?.valueOf() ?? 0) || endValue(b) - endValue(a),
 );
 const rendered = await Promise.all(jobs.map(async (job) => ({ job, ...(await render(job)) })));
+const sections = SECTIONS.map((s) => ({
+	...s,
+	items: rendered.filter(({ job }) => job.data.category === s.category),
+})).filter((s) => s.items.length > 0);
 ---
 
-<Page title="Experience" description="Lea Christensen's work and experience.">
+<Page title="Experience" description="Lea Christensen's education, experience, work and volunteering.">
 	<h1>Experience</h1>
+	{sections.length === 0 && <EmptyState>Experience coming soon.</EmptyState>}
 	{
-		rendered.length ? (
-			<ol class="timeline">
-				{rendered.map(({ job, Content }) => (
-					<li>
-						<p class="when">
-							{formatMonth(job.data.start)} – {job.data.end ? formatMonth(job.data.end) : 'Present'}
-							{job.data.location && <span> · {job.data.location}</span>}
-						</p>
-						<h2>
-							{job.data.role}
-							{job.data.draft && <span class="draft">draft</span>}
-						</h2>
-						<p class="org">
-							{job.data.link ? <a href={job.data.link}>{job.data.organization}</a> : job.data.organization}
-						</p>
-						<div class="details">
-							<Content />
-						</div>
-					</li>
+		sections.length > 1 && (
+			<nav class="jump" aria-label="Sections">
+				{sections.map((s) => (
+					<a href={`#${s.category}`}>{s.heading}</a>
 				))}
-			</ol>
-		) : (
-			<EmptyState>Experience coming soon.</EmptyState>
+			</nav>
 		)
+	}
+	{
+		sections.map((section) => (
+			<section id={section.category}>
+				<h2 class="section-heading">{section.heading}</h2>
+				<ol class="timeline">
+					{section.items.map(({ job, Content }) => (
+						<li>
+							{(dates(job) || job.data.location) && (
+								<p class="when">
+									{dates(job)}
+									{dates(job) && job.data.location && ' · '}
+									{job.data.location}
+								</p>
+							)}
+							<h3>
+								{job.data.role}
+								{job.data.draft && <span class="draft">draft</span>}
+							</h3>
+							<p class="org">
+								{job.data.link ? <a href={job.data.link}>{job.data.organization}</a> : job.data.organization}
+							</p>
+							<div class="details">
+								<Content />
+							</div>
+						</li>
+					))}
+				</ol>
+			</section>
+		))
 	}
 </Page>
 <style>
+	.jump {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.25rem;
+		margin-bottom: 2rem;
+		font-size: 0.9em;
+	}
+	section {
+		margin-bottom: 3rem;
+		scroll-margin-top: 1rem;
+	}
+	.section-heading {
+		font-size: 1.6em;
+		margin-bottom: 1.25rem;
+	}
 	.timeline {
 		list-style: none;
 		margin: 0;
@@ -48,7 +102,7 @@ const rendered = await Promise.all(jobs.map(async (job) => ({ job, ...(await ren
 	}
 	.timeline li {
 		position: relative;
-		margin-bottom: 2.5rem;
+		margin-bottom: 2.25rem;
 	}
 	.timeline li::before {
 		content: '';
@@ -65,8 +119,8 @@ const rendered = await Promise.all(jobs.map(async (job) => ({ job, ...(await ren
 		font-size: 0.8em;
 		color: rgb(var(--gray));
 	}
-	h2 {
-		font-size: 1.5em;
+	h3 {
+		font-size: 1.3em;
 		margin: 0.1em 0 0;
 	}
 	.org {
@@ -74,10 +128,13 @@ const rendered = await Promise.all(jobs.map(async (job) => ({ job, ...(await ren
 		font-weight: bold;
 	}
 	.details :global(ul) {
-		margin-top: 0.5em;
+		margin: 0.5em 0 0;
+	}
+	.details :global(p) {
+		margin: 0.5em 0 0;
 	}
 	.draft {
-		font-size: 0.45em;
+		font-size: 0.5em;
 		padding: 0.1em 0.6em;
 		margin-left: 0.4em;
 		vertical-align: middle;

@@ -3,6 +3,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { SITE_TITLE } from '../consts';
+import { withBase } from '../utils/url';
 ---
 
 <!doctype html>
@@ -14,16 +15,33 @@ import { SITE_TITLE } from '../consts';
 		<Header />
 		<main>
 			<h1>About me</h1>
-			<!-- TODO: Replace these paragraphs with your own story. -->
 			<p>
-				I'm Lea Christensen. This page is a placeholder for now. Soon it will say who I am, what
-				I'm studying or working on, and what I enjoy outside of that.
+				I'm Lea Christensen, an Electrical &amp; Computer Engineering student at Santa Clara
+				University, graduating in 2030. I grew up in the San Francisco Bay Area and went to
+				Carlmont High School in Belmont.
 			</p>
 			<p>
-				I started this site to have a place to write things down and share projects as I go.
+				I'm most excited about hardware: designing digital circuits, working with chips from the
+				transistor level up, and building things that move and sense the world. At MIT Beaver
+				Works I designed and fabricated a circuit block on the open-source SkyWater130 process.
+				Before that, I built a sun-tracking solar panel, an autonomous electric vehicle, and a
+				prize-winning precision helicopter.
 			</p>
 			<p>
-				You can find my code on <a href="https://github.com/leaa-c">GitHub</a>.
+				I'm also drawn to space. I founded and led a team for the NASA
+				App Development Challenge, captained a team that built a spacecraft control circuit in
+				TL-Verilog, and did independent research predicting the redshifts of active galactic
+				nuclei.
+			</p>
+			<p>
+				I also love teaching and giving back: tutoring math through Healthy Cities and UPchieve,
+				running STEM activities at the Hiller Aviation Museum, and leading cleanups around the Bay Area
+				with the Pacific Beach Coalition.
+			</p>
+			<p>
+				See my <a href={withBase('/projects/')}>projects</a> and
+				<a href={withBase('/experience/')}>experience</a>, or find my code on{' '}
+				<a href="https://github.com/leaa-c">GitHub</a>.
 			</p>
 		</main>
 		<Footer />

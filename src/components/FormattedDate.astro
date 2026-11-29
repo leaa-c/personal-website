@@ -1,16 +1,17 @@
 ---
 interface Props {
 	date: Date;
+	monthOnly?: boolean; // show "Sep 2025" instead of "Sep 1, 2025"
 }
 
-const { date } = Astro.props;
+const { date, monthOnly = false } = Astro.props;
 ---
 
 <time datetime={date.toISOString()}>
 	{date.toLocaleDateString('en-us', {
 		year: 'numeric',
 		month: 'short',
-		day: 'numeric',
+		day: monthOnly ? undefined : 'numeric',
 		timeZone: 'UTC',
 	})}
 </time>

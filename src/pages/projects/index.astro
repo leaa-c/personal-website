@@ -25,6 +25,7 @@ const projects = (await getCollection('projects', isVisible)).sort(
 					image: p.data.heroImage,
 					tags: p.data.tags,
 					draft: p.data.draft,
+					monthOnly: true,
 				}))}
 			/>
 		) : (
