@@ -1,10 +1,10 @@
 ---
 // Small winter accents that sit in the page margins on wide screens.
-// To add your snow leopard: save it as public/images/snow-leopard.png
-// and set SHOW_LEOPARD to true.
+// The snow leopard badge is public/images/snow-leopard.png.
+// Set SHOW_LEOPARD to false to hide it.
 import { withBase } from '../utils/url';
 
-const SHOW_LEOPARD = false;
+const SHOW_LEOPARD = true;
 
 // A six-armed snowflake: one arm, rotated six times.
 const arms = [0, 60, 120, 180, 240, 300];
@@ -45,10 +45,12 @@ const arms = [0, 60, 120, 180, 240, 300];
 	}
 	.leopard {
 		position: absolute;
-		left: 1.5rem;
-		bottom: 0;
-		width: 150px;
-		border-radius: 0;
+		left: max(1.5rem, calc((100vw - 960px) / 4 - 65px));
+		bottom: 2rem;
+		width: 130px;
+		height: 130px;
+		border-radius: 50%;
+		filter: drop-shadow(0 4px 12px rgba(69, 89, 107, 0.3));
 	}
 	@keyframes spin {
 		to {

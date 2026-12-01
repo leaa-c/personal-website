@@ -1,7 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import { type CollectionEntry, getCollection, render } from 'astro:content';
 import BlogPost from '../../layouts/BlogPost.astro';
 import { isVisible } from '../../utils/content';
+import { withBase } from '../../utils/url';
 
 export async function getStaticPaths() {
 	const projects = await getCollection('projects', isVisible);
@@ -9,7 +11,8 @@ export async function getStaticPaths() {
 }
 
 const project = Astro.props as CollectionEntry<'projects'>;
-const { title, description, date, heroImage, tags, link, repo } = project.data;
+const { title, description, date, heroImage, tags, link, repo, gallery, video, videoCaption } =
+	project.data;
 const { Content } = await render(project);
 ---
 
@@ -24,6 +27,31 @@ const { Content } = await render(project);
 		)
 	}
 	<Content />
+	{
+		video && (
+			<figure class="video">
+				<video src={`${withBase(video)}#t=0.5`} controls muted playsinline preload="metadata" />
+				{videoCaption && <figcaption>{videoCaption}</figcaption>}
+			</figure>
+		)
+	}
+	{
+		gallery.length > 0 && (
+			<section class="gallery">
+				<h2>Photos</h2>
+				<div class="grid">
+					{gallery.map((photo) => (
+						<figure>
+							<a href={photo.src.src}>
+								<Image src={photo.src} width={800} alt={photo.caption ?? ''} />
+							</a>
+							{photo.caption && <figcaption>{photo.caption}</figcaption>}
+						</figure>
+					))}
+				</div>
+			</section>
+		)
+	}
 </BlogPost>
 <style>
 	.meta {
@@ -31,6 +59,40 @@ const { Content } = await render(project);
 		flex-wrap: wrap;
 		gap: 0.75rem;
 		align-items: center;
+	}
+	.video {
+		margin: 2rem 0;
+		text-align: center;
+	}
+	.video video {
+		max-width: 100%;
+		max-height: 70vh;
+		border-radius: 12px;
+		box-shadow: var(--box-shadow);
+	}
+	.gallery h2 {
+		font-size: 1.5em;
+		margin-top: 2rem;
+	}
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+		gap: 1rem;
+	}
+	figure {
+		margin: 0;
+	}
+	.grid img {
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: 10px;
+		display: block;
+	}
+	figcaption {
+		font-size: 0.8em;
+		color: rgb(var(--gray));
+		margin-top: 0.35rem;
 	}
 	.tag {
 		font-size: 0.75em;

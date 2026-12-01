@@ -15,7 +15,12 @@ const projects = defineCollection({
 			tags: z.array(z.string()).default([]),
 			link: z.string().url().optional(), // live demo / website
 			repo: z.string().url().optional(), // source code
-			heroImage: z.optional(image()),
+			heroImage: z.optional(image()), // cover photo: shown on the card and at the top
+			// More photos, shown in a gallery on the project page.
+			gallery: z.array(z.object({ src: image(), caption: z.string().optional() })).default([]),
+			// A video in public/videos/, e.g. '/videos/demo.mp4'.
+			video: z.string().optional(),
+			videoCaption: z.string().optional(),
 			draft: z.boolean().default(false),
 		}),
 });

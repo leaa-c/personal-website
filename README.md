@@ -37,12 +37,26 @@ Write the post here using **Markdown**.
 
 Commit and push to `main`, and Vercel rebuilds and publishes the site in about a minute.
 
+## Photos and videos on projects
+
+In a project's front matter (paths are relative to the Markdown file):
+
+```yaml
+heroImage: '../../assets/projects/my-project/cover.jpg'   # card + top of page
+gallery:
+  - src: '../../assets/projects/my-project/build.jpg'
+    caption: 'Wiring it up'
+video: '/videos/my-project.mp4'   # file goes in public/videos/
+```
+
+Put photos in `src/assets/projects/<project>/`. Astro resizes them automatically when the site builds.
+
 ## Look and feel (winter theme)
 
 - Colors live at the top of `src/styles/global.css` (`--slate`, `--accent`, `--accent-soft`, ...).
 - Fonts: **Fraunces** for your name and page titles, **Atkinson Hyperlegible** for everything else (set in `astro.config.mjs`).
-- **Your own background painting:** save it as `public/images/winter-bg.jpg`, then uncomment the `url('/images/winter-bg.jpg')` line in the `html { ... }` block of `src/styles/global.css`.
-- **Snow leopard:** save it as `public/images/snow-leopard.png` (transparent background works best) and set `SHOW_LEOPARD = true` in `src/components/Decorations.astro`.
+- **Background painting:** `public/images/winter-bg.jpg`. Replace that file to change it.
+- **Snow leopard badge:** `public/images/snow-leopard.png`. Turn it off with `SHOW_LEOPARD` in `src/components/Decorations.astro`.
 - The snowflake and snow leopard only show on wide screens, in the margins beside the content.
 
 ## Running it locally

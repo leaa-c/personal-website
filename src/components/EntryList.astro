@@ -23,7 +23,7 @@ const { items } = Astro.props as { items: Item[] };
 		items.map((item) => (
 			<li>
 				<a href={item.href}>
-					{item.image && <Image width={720} height={360} src={item.image} alt="" />}
+					{item.image && <Image width={720} src={item.image} alt="" />}
 					<h3 class="title">
 						{item.title}
 						{item.draft && <span class="draft">draft</span>}
@@ -75,6 +75,8 @@ const { items } = Astro.props as { items: Item[] };
 	.cards img {
 		width: 100%;
 		height: auto;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
 		border-radius: 8px;
 		margin-bottom: 0.5rem;
 	}

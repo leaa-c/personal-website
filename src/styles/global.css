@@ -24,11 +24,12 @@
 html {
 	color-scheme: light;
 	min-height: 100%;
-	/* A soft, painterly winter sky. To use your own painting instead, put it in
-	   public/images/winter-bg.jpg and uncomment the url() line below. */
+	/* Your winter painting (public/images/winter-bg.jpg), softened slightly so the
+	   page stays calm. The gradients below are the fallback while it loads. */
 	background-color: #b9c4d4;
 	background-image:
-		/* url('/images/winter-bg.jpg'), */
+		linear-gradient(rgba(214, 224, 236, 0.25), rgba(214, 224, 236, 0.25)),
+		url('/images/winter-bg.jpg'),
 		radial-gradient(ellipse 60% 40% at 15% 10%, rgba(255, 255, 255, 0.55), transparent 70%),
 		radial-gradient(ellipse 50% 35% at 85% 20%, rgba(214, 205, 230, 0.6), transparent 70%),
 		radial-gradient(ellipse 70% 45% at 50% 100%, rgba(244, 247, 252, 0.95), transparent 75%),
