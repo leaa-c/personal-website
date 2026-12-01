@@ -1,0 +1,68 @@
+---
+// Small winter accents that sit in the page margins on wide screens.
+// To add your snow leopard: save it as public/images/snow-leopard.png
+// and set SHOW_LEOPARD to true.
+import { withBase } from '../utils/url';
+
+const SHOW_LEOPARD = false;
+
+// A six-armed snowflake: one arm, rotated six times.
+const arms = [0, 60, 120, 180, 240, 300];
+---
+
+<div class="decorations" aria-hidden="true">
+	<svg class="snowflake" viewBox="-50 -50 100 100" width="96" height="96">
+		<g stroke="var(--accent-soft)" stroke-width="4" stroke-linecap="round" fill="none">
+			{
+				arms.map((deg) => (
+					<g transform={`rotate(${deg})`}>
+						<line x1="0" y1="0" x2="0" y2="-42" />
+						<polyline points="-9,-22 0,-30 9,-22" />
+						<polyline points="-7,-34 0,-40 7,-34" />
+						<circle cx="0" cy="-44" r="3" fill="var(--accent-soft)" stroke="none" />
+					</g>
+				))
+			}
+		</g>
+		<circle r="6" fill="var(--accent-soft)" />
+	</svg>
+	{SHOW_LEOPARD && <img class="leopard" src={withBase('/images/snow-leopard.png')} alt="" />}
+</div>
+
+<style>
+	.decorations {
+		position: fixed;
+		inset: 0;
+		pointer-events: none;
+		z-index: 0;
+	}
+	.snowflake {
+		position: absolute;
+		right: max(1.5rem, calc((100vw - 960px) / 4 - 48px));
+		top: 45vh;
+		filter: drop-shadow(0 2px 6px rgba(176, 71, 107, 0.25));
+		animation: spin 60s linear infinite;
+	}
+	.leopard {
+		position: absolute;
+		left: 1.5rem;
+		bottom: 0;
+		width: 150px;
+		border-radius: 0;
+	}
+	@keyframes spin {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+	@media (max-width: 1100px) {
+		.decorations {
+			display: none;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.snowflake {
+			animation: none;
+		}
+	}
+</style>

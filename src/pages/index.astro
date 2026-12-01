@@ -14,7 +14,8 @@ import { withBase } from '../utils/url';
 	<body>
 		<Header />
 		<main>
-			<h1>Hi, I'm Lea 👋</h1>
+			<h1 class="name">Lea Christensen</h1>
+			<p class="hello">Hi, I'm Lea 👋</p>
 			<p>
 				I'm an Electrical &amp; Computer Engineering student at Santa Clara University (class of
 				2030). I'm interested in technology, math, physics, space, and ways to improve the world.
@@ -34,6 +35,26 @@ import { withBase } from '../utils/url';
 	</body>
 </html>
 <style>
+	main {
+		width: 960px;
+	}
+	.name {
+		text-align: center;
+		font-size: clamp(1.7em, 9vw, 4.2em);
+		margin-bottom: 0.25em;
+	}
+	@media (min-width: 600px) {
+		.name {
+			white-space: nowrap;
+		}
+	}
+	.hello {
+		text-align: center;
+		font-size: 1.2em;
+		font-weight: 700;
+		color: rgb(var(--black));
+		margin-bottom: 1.5em;
+	}
 	.sections {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -47,7 +68,7 @@ import { withBase } from '../utils/url';
 		flex-direction: column;
 		padding: 1rem 1.25rem;
 		border-radius: 12px;
-		background: white;
+		background: var(--card);
 		box-shadow: 0 2px 8px rgba(var(--black), 6%);
 		text-decoration: none;
 		color: rgb(var(--gray-dark));

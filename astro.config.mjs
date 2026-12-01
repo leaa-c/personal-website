@@ -14,6 +14,15 @@ export default defineConfig({
 	integrations: [mdx(), sitemap()],
 	fonts: [
 		{
+			// Display font for your name and page titles.
+			provider: fontProviders.google(),
+			name: 'Fraunces',
+			cssVariable: '--font-display',
+			weights: [700, 900],
+			styles: ['normal'],
+			fallbacks: ['Georgia', 'serif'],
+		},
+		{
 			provider: fontProviders.local(),
 			name: 'Atkinson',
 			cssVariable: '--font-atkinson',

@@ -37,6 +37,14 @@ Write the post here using **Markdown**.
 
 Commit and push to `main`, and Vercel rebuilds and publishes the site in about a minute.
 
+## Look and feel (winter theme)
+
+- Colors live at the top of `src/styles/global.css` (`--slate`, `--accent`, `--accent-soft`, ...).
+- Fonts: **Fraunces** for your name and page titles, **Atkinson Hyperlegible** for everything else (set in `astro.config.mjs`).
+- **Your own background painting:** save it as `public/images/winter-bg.jpg`, then uncomment the `url('/images/winter-bg.jpg')` line in the `html { ... }` block of `src/styles/global.css`.
+- **Snow leopard:** save it as `public/images/snow-leopard.png` (transparent background works best) and set `SHOW_LEOPARD = true` in `src/components/Decorations.astro`.
+- The snowflake and snow leopard only show on wide screens, in the margins beside the content.
+
 ## Running it locally
 
 ```bash

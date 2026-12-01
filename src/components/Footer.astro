@@ -1,4 +1,6 @@
 ---
+import Decorations from './Decorations.astro';
+
 const today = new Date();
 ---
 
@@ -12,12 +14,13 @@ const today = new Date();
 			</svg>
 		</a>
 	</div>
+	<Decorations />
 </footer>
 <style>
 	footer {
 		padding: 2em 1em 6em 1em;
 		background: linear-gradient(var(--gray-gradient)) no-repeat;
-		color: rgb(var(--gray));
+		color: rgb(var(--gray-dark));
 		text-align: center;
 	}
 	.social-links {
@@ -28,9 +31,9 @@ const today = new Date();
 	}
 	.social-links a {
 		text-decoration: none;
-		color: rgb(var(--gray));
+		color: rgb(var(--gray-dark));
 	}
 	.social-links a:hover {
-		color: rgb(var(--gray-dark));
+		color: var(--accent);
 	}
 </style>
